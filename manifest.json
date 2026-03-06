@@ -1,0 +1,15 @@
+{
+  "name": "credits",
+  "description": "Check your OpenRouter API credit balance and spending. Shows daily/weekly/monthly/all-time usage. Accepts an optional threshold — warns with ⚠️ when balance (prepaid accounts) falls below it, or when total spend (pay-as-you-go) exceeds it. If no threshold is set, suggests the user configure one. Threshold can also be set permanently via TORII_CREDITS_THRESHOLD in config.yaml.",
+  "version": "1.0.0",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "threshold": {
+        "type": "number",
+        "description": "Alert threshold in USD. For prepaid accounts: warn when balance remaining < threshold. For pay-as-you-go: warn when total spend > threshold. Overrides TORII_CREDITS_THRESHOLD env var for this call."
+      }
+    }
+  },
+  "env": ["TORII_OPENROUTER_API_KEY", "TORII_CREDITS_THRESHOLD"]
+}
